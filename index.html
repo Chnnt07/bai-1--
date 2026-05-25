@@ -1,0 +1,17 @@
+<ul id="productList"></ul>
+
+<script>
+  const products = [
+    { id: 1, name: "Laptop", price: 2000, stock: true },
+    { id: 2, name: "Mouse", price: 20, stock: false }
+  ];
+
+  const listElement = document.getElementById("productList");
+
+  const htmlContent = products.map(product => {
+    const status = product.stock ? "Còn hàng" : "Hết hàng";
+    return `<li><strong>${product.name}</strong> - ${product.price}$ (${status})</li>`;
+  }).join("");
+
+  listElement.innerHTML = htmlContent;
+</script>
